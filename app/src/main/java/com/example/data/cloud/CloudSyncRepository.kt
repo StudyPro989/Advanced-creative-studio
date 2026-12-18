@@ -5,6 +5,7 @@ import com.example.R
 import com.example.core.firebase.OperationType
 import com.example.core.firebase.handleFirestoreError
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.DocumentSnapshot
@@ -20,19 +21,27 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 
 class CloudSyncRepository(
-    private val db: FirebaseFirestore,
-    private val auth: FirebaseAuth = Firebase.auth
+    private val db: FirebaseFirestore?,
+    private val auth: FirebaseAuth?
 ) {
     constructor(context: Context) : this(
-        FirebaseFirestore.getInstance(
-            context.applicationContext.getString(R.string.firestore_database_id)
-        )
+        db = runCatching {
+            val appCtx = context.applicationContext
+            if (FirebaseApp.getApps(appCtx).isNotEmpty()) {
+                FirebaseFirestore.getInstance(appCtx.getString(R.string.firestore_database_id))
+            } else {
+                null
+            }
+        }.getOrNull(),
+        auth = runCatching {
+            if (FirebaseApp.getApps(context.applicationContext).isNotEmpty()) Firebase.auth else null
+        }.getOrNull()
     )
 
     private val idPattern = Regex("^[a-zA-Z0-9_\\-]+$")
 
     private fun requireUserId(): String {
-        return auth.currentUser?.uid
+        return auth?.currentUser?.uid
             ?: throw IllegalStateException("Sign in with Google to use cloud backup.")
     }
 
@@ -43,9 +52,10 @@ class CloudSyncRepository(
     }
 
     fun observeCloudProjects(userId: String): Flow<List<CloudProject>> = flow {
+        val firestore = db ?: return@flow
         val path = "users/$userId/projects"
         emitAll(
-            db.collection("users").document(userId).collection("projects")
+            firestore.collection("users").document(userId).collection("projects")
                 .snapshots()
                 .map { snapshot ->
                     snapshot.toObjects(
@@ -59,7 +69,7 @@ class CloudSyncRepository(
                         .firstOrNull()
                     if (firestoreError == null && error is CancellationException) throw error
                     val toLog = firestoreError ?: (error as? Exception)
-                    if (toLog != null && auth.currentUser?.uid == userId) {
+                    if (toLog != null && auth?.currentUser?.uid == userId) {
                         handleFirestoreError(toLog, OperationType.LIST, path)
                     }
                     throw error
@@ -68,9 +78,10 @@ class CloudSyncRepository(
     }
 
     fun observeCloudPresets(userId: String): Flow<List<CloudPreset>> = flow {
+        val firestore = db ?: return@flow
         val path = "users/$userId/presets"
         emitAll(
-            db.collection("users").document(userId).collection("presets")
+            firestore.collection("users").document(userId).collection("presets")
                 .snapshots()
                 .map { snapshot ->
                     snapshot.toObjects(
@@ -84,7 +95,7 @@ class CloudSyncRepository(
                         .firstOrNull()
                     if (firestoreError == null && error is CancellationException) throw error
                     val toLog = firestoreError ?: (error as? Exception)
-                    if (toLog != null && auth.currentUser?.uid == userId) {
+                    if (toLog != null && auth?.currentUser?.uid == userId) {
                         handleFirestoreError(toLog, OperationType.LIST, path)
                     }
                     throw error
@@ -93,11 +104,12 @@ class CloudSyncRepository(
     }
 
     suspend fun upsertUserProfile(profile: CloudUserProfile): Result<Unit> {
-        var path = "users/${auth.currentUser?.uid ?: "unauthenticated"}"
+        val firestore = db ?: return Result.failure(IllegalStateException("Cloud sync is not configured in this build."))
+        var path = "users/${auth?.currentUser?.uid ?: "unauthenticated"}"
         return try {
             val uid = requireUserId()
             validateId(uid)
-            val docRef = db.collection("users").document(uid)
+            val docRef = firestore.collection("users").document(uid)
             path = docRef.path
             val existing = docRef.get().await()
             if (existing.exists()) {
@@ -115,12 +127,13 @@ class CloudSyncRepository(
     }
 
     suspend fun syncProject(projectId: String, project: CloudProject): Result<Unit> {
-        var path = "users/${auth.currentUser?.uid ?: "unauthenticated"}/projects/$projectId"
+        val firestore = db ?: return Result.failure(IllegalStateException("Cloud sync is not configured in this build."))
+        var path = "users/${auth?.currentUser?.uid ?: "unauthenticated"}/projects/$projectId"
         return try {
             val uid = requireUserId()
             validateId(uid)
             validateId(projectId)
-            val docRef = db.collection("users").document(uid)
+            val docRef = firestore.collection("users").document(uid)
                 .collection("projects").document(projectId)
             path = docRef.path
             val existing = docRef.get().await()
@@ -139,12 +152,13 @@ class CloudSyncRepository(
     }
 
     suspend fun deleteCloudProject(projectId: String): Result<Unit> {
-        var path = "users/${auth.currentUser?.uid ?: "unauthenticated"}/projects/$projectId"
+        val firestore = db ?: return Result.failure(IllegalStateException("Cloud sync is not configured in this build."))
+        var path = "users/${auth?.currentUser?.uid ?: "unauthenticated"}/projects/$projectId"
         return try {
             val uid = requireUserId()
             validateId(uid)
             validateId(projectId)
-            val docRef = db.collection("users").document(uid)
+            val docRef = firestore.collection("users").document(uid)
                 .collection("projects").document(projectId)
             path = docRef.path
             docRef.delete().await()
@@ -158,12 +172,13 @@ class CloudSyncRepository(
     }
 
     suspend fun syncPreset(presetId: String, preset: CloudPreset): Result<Unit> {
-        var path = "users/${auth.currentUser?.uid ?: "unauthenticated"}/presets/$presetId"
+        val firestore = db ?: return Result.failure(IllegalStateException("Cloud sync is not configured in this build."))
+        var path = "users/${auth?.currentUser?.uid ?: "unauthenticated"}/presets/$presetId"
         return try {
             val uid = requireUserId()
             validateId(uid)
             validateId(presetId)
-            val docRef = db.collection("users").document(uid)
+            val docRef = firestore.collection("users").document(uid)
                 .collection("presets").document(presetId)
             path = docRef.path
             val existing = docRef.get().await()

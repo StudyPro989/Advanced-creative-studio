@@ -583,7 +583,7 @@ private fun AudioInspectorPane(
                     }
 
                     1 -> {
-                        val audioPresets = remember(presets) { presets.filter { it.category == "AUDIO" } }
+                        val audioPresets = remember(presets) { presets.filter { it.category.startsWith("AUDIO") } }
                         Text("Audio DSP Presets", style = MaterialTheme.typography.labelLarge)
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(audioPresets, key = { it.id }) { p ->

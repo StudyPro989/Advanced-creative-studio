@@ -45,6 +45,7 @@ import com.example.media.MediaStoreHelper
 import com.example.media.PhotoEngine
 import com.example.media.VideoEngine
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestoreException
@@ -107,8 +108,18 @@ class StudioViewModel(
     val settings: StateFlow<StudioSettingsState> = preferences.settingsFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), StudioSettingsState())
 
-    val currentUser: StateFlow<FirebaseUser?> = Firebase.auth.authStateFlow()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), Firebase.auth.currentUser)
+    private val firebaseInitialized: Boolean = FirebaseApp.getApps(appContext).isNotEmpty()
+
+    val currentUser: StateFlow<FirebaseUser?> = if (firebaseInitialized) {
+        runCatching {
+            Firebase.auth.authStateFlow()
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), Firebase.auth.currentUser)
+        }.getOrElse {
+            MutableStateFlow<FirebaseUser?>(null).asStateFlow()
+        }
+    } else {
+        MutableStateFlow<FirebaseUser?>(null).asStateFlow()
+    }
 
     val templates: List<StudioTemplate> = repository.builtInTemplates
 
@@ -223,7 +234,11 @@ class StudioViewModel(
             currentUser.collectLatest { user ->
                 cloudProjectsListenerJob?.cancel()
                 if (user == null) {
-                    _cloudSyncStatus.value = "Offline-first (Sign in for Cloud Sync)"
+                    _cloudSyncStatus.value = if (firebaseInitialized) {
+                        "Offline-first (Sign in for Cloud Sync)"
+                    } else {
+                        "Offline-first (Local storage mode)"
+                    }
                 } else {
                     _cloudSyncStatus.value = "Signed in as ${user.displayName ?: user.email ?: "Creator"}"
                     repository.syncUserProfile(

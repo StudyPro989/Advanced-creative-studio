@@ -64,8 +64,8 @@ import com.example.ui.theme.CreativeStudioTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         // Must configure Firebase App Check before Firebase.ai / Firestore are accessed.
         configureAppCheck(this, intent)
 

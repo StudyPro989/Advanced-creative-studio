@@ -293,7 +293,7 @@ fun PhotoAdjustmentsInspector(
     onApplyPreset: (PresetEntity) -> Unit
 ) {
     val scroll = rememberScrollState()
-    val colorPresets = remember(presets) { presets.filter { it.category == "COLOR" } }
+    val colorPresets = remember(presets) { presets.filter { it.category.startsWith("COLOR") } }
 
     Column(
         modifier = Modifier

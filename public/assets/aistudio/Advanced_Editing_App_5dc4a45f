@@ -1,0 +1,710 @@
+ULTIMATE CREATIVE STUDIO
+
+MASTER DEVELOPMENT PROMPT — ANDROID
+
+PROJECT IDENTITY
+
+Build a professional, advanced, AI-powered multimedia editing application named Ultimate Creative Studio.
+
+The application must combine four complete creative environments:
+
+1. Video Editing Studio
+2. Photo Editing Studio
+3. Audio Editing Studio
+4. AI Creative Studio
+
+Target platform: Android.
+
+Development environment: Google AI Studio.
+
+Frontend: React + TypeScript.
+
+Design: Hybrid responsive interface, optimized primarily for Android phones and tablets.
+
+Android packaging: Capacitor.
+
+The application must be modular, scalable, maintainable, and designed for real media editing.
+
+IMPORTANT: Do not create merely a UI demonstration. Implement functional editing operations. Never display a button that pretends to work when its functionality is not implemented.
+
+---
+
+PART 1 — DESIGN SYSTEM
+
+Create a premium professional creative-software interface.
+
+Visual identity
+
+- Default dark theme.
+- Deep charcoal background.
+- Professional neutral surfaces.
+- Subtle borders and shadows.
+- Elegant typography.
+- Carefully designed icons.
+- Smooth transitions.
+- Professional editing workspace.
+- No excessive gradients or unnecessary decorations.
+
+Responsive behavior
+
+Phone:
+
+- Mobile-first editing workspace.
+- Compact toolbars.
+- Bottom navigation.
+- Collapsible panels.
+- Touch-friendly controls.
+- Gesture support.
+
+Tablet:
+
+- Expanded timeline.
+- Side-by-side preview and editing controls.
+- Resizable panels.
+- Multi-column layout.
+- Floating tool windows.
+
+The interface must automatically adapt to screen size and orientation.
+
+Main navigation
+
+Create these navigation sections:
+
+1. Home
+2. Video
+3. Photo
+4. Audio
+5. AI Studio
+6. Assets
+7. Projects
+8. Settings
+
+---
+
+PART 2 — CREATIVE DASHBOARD
+
+Create a professional dashboard.
+
+Include:
+
+- New Video Project
+- New Photo Project
+- New Audio Project
+- Open AI Studio
+- Recent Projects
+- Project Search
+- Project Categories
+- Imported Media
+- Templates
+- Saved Presets
+- Storage Information
+- Export History
+
+Allow users to create, rename, duplicate, open, and delete projects.
+
+Projects must save their editing state and reopen correctly.
+
+Implement autosave with recovery after unexpected application closure.
+
+---
+
+PART 3 — VIDEO EDITING STUDIO
+
+Develop a professional multitrack video editor.
+
+Media import
+
+Support importing:
+
+- MP4
+- MOV
+- WebM
+- Images
+- Audio files
+- GIF files
+
+Use appropriate Android file permissions and system pickers.
+
+Editing timeline
+
+Implement:
+
+- Multiple video tracks.
+- Multiple audio tracks.
+- Image tracks.
+- Text tracks.
+- Overlay tracks.
+- Drag-and-drop clips.
+- Clip trimming.
+- Splitting.
+- Cropping.
+- Deleting.
+- Duplicating.
+- Reordering.
+- Timeline zoom.
+- Snapping.
+- Frame-by-frame navigation.
+- Undo and redo.
+
+Preview system
+
+Create a real-time video preview.
+
+Include:
+
+- Play and pause.
+- Frame stepping.
+- Playback speed.
+- Full-screen preview.
+- Aspect ratio selection.
+- Timeline position synchronization.
+
+Video effects
+
+Implement:
+
+- Brightness.
+- Contrast.
+- Saturation.
+- Exposure.
+- Temperature.
+- Tint.
+- Highlights.
+- Shadows.
+- Sharpening.
+- Blur.
+- Vignette.
+- LUT support.
+- Color grading presets.
+
+Advanced editing
+
+Include:
+
+- Keyframe animation.
+- Position animation.
+- Rotation animation.
+- Scale animation.
+- Opacity animation.
+- Speed adjustment.
+- Speed ramping.
+- Reverse playback.
+- Freeze frames.
+- Crop and transform.
+- Picture-in-picture.
+- Chroma key.
+- Masking.
+- Blend modes.
+- Video transitions.
+- Motion tracking architecture.
+- Stabilization architecture.
+
+Text editor
+
+Include:
+
+- Custom fonts.
+- Text size.
+- Text color.
+- Stroke.
+- Shadow.
+- Background.
+- Alignment.
+- Letter spacing.
+- Line spacing.
+- Text animation.
+- Subtitle editing.
+
+Export system
+
+Provide:
+
+- 720p.
+- 1080p.
+- 1440p.
+- 4K where supported.
+- 24 FPS.
+- 30 FPS.
+- 60 FPS.
+- Custom bitrate.
+- Audio quality settings.
+
+Use native Android media processing or a suitable FFmpeg integration for reliable export.
+
+Display export progress, cancellation, and errors.
+
+Never claim a resolution or frame rate is supported unless the processing engine can actually produce it.
+
+---
+
+PART 4 — PHOTO EDITING STUDIO
+
+Develop an advanced layer-based photo editor.
+
+Import formats
+
+- JPEG
+- PNG
+- WebP
+- BMP
+- TIFF where supported.
+- RAW through compatible decoders.
+
+Editing features
+
+- Crop.
+- Rotate.
+- Flip.
+- Resize.
+- Perspective correction.
+- Exposure.
+- Brightness.
+- Contrast.
+- Saturation.
+- Temperature.
+- Tint.
+- HSL.
+- Curves.
+- Levels.
+- Highlights.
+- Shadows.
+- Sharpening.
+- Blur.
+- Vignette.
+- Noise reduction.
+
+Layer engine
+
+Implement:
+
+- Multiple layers.
+- Layer visibility.
+- Layer locking.
+- Layer opacity.
+- Layer duplication.
+- Layer deletion.
+- Layer reordering.
+- Blend modes.
+- Layer masks.
+- Clipping masks.
+- Group layers.
+
+Selection tools
+
+Include:
+
+- Rectangle selection.
+- Ellipse selection.
+- Freehand selection.
+- Brush selection.
+- Magic selection architecture.
+
+Advanced tools
+
+- Healing brush.
+- Clone stamp.
+- Drawing brush.
+- Eraser.
+- Gradient.
+- Text layers.
+- Shape layers.
+- Background removal.
+- Image enhancement.
+
+All edits should be nondestructive whenever practical.
+
+Preserve original imported files.
+
+---
+
+PART 5 — AUDIO EDITING STUDIO
+
+Create a multitrack audio workstation.
+
+Import and recording
+
+Support:
+
+- MP3.
+- WAV.
+- AAC.
+- OGG.
+- M4A where supported.
+
+Include microphone recording with permission handling.
+
+Audio timeline
+
+Implement:
+
+- Multiple audio tracks.
+- Waveform visualization.
+- Audio trimming.
+- Splitting.
+- Merging.
+- Volume control.
+- Fade in.
+- Fade out.
+- Track muting.
+- Solo.
+- Track reordering.
+- Playback controls.
+
+Audio processing
+
+Include:
+
+- Equalizer.
+- Compressor.
+- Limiter.
+- Reverb.
+- Delay.
+- Noise reduction.
+- Normalization.
+- Pitch adjustment.
+- Stereo controls.
+- Audio fades.
+
+Voice tools
+
+Include:
+
+- Voice enhancement.
+- Vocal isolation architecture.
+- Background noise removal.
+- Voice recording.
+- Voiceover synchronization.
+
+Provide a professional mixer with individual track volume controls and master output.
+
+---
+
+PART 6 — AI CREATIVE STUDIO
+
+Create a separate AI workspace.
+
+AI tools
+
+1. Text-to-image.
+2. Image-to-image.
+3. Text-to-video.
+4. Image-to-video.
+5. AI background removal.
+6. AI image enhancement.
+7. AI object removal.
+8. AI subtitle generation.
+9. AI voice generation.
+10. AI voice cleanup.
+11. AI script assistant.
+12. AI editing assistant.
+
+AI assistant
+
+Create a conversational editing assistant.
+
+Example commands:
+
+- Remove the background from this image.
+- Generate subtitles for this video.
+- Improve the audio quality.
+- Suggest cinematic color grading.
+- Create a short-form video structure.
+- Explain how to use the current editing tool.
+
+The assistant should understand the current project context when authorized.
+
+AI integration architecture
+
+Use a provider-independent architecture.
+
+Create separate services for:
+
+- Image generation.
+- Video generation.
+- Speech generation.
+- Speech recognition.
+- Image enhancement.
+- Background removal.
+- Language models.
+
+Keep API keys on the secure backend.
+
+Never expose private API keys in frontend code.
+
+If a provider is not configured, show a clear configuration message instead of generating fake results.
+
+---
+
+PART 7 — ASSET LIBRARY
+
+Build a central asset manager.
+
+Categories:
+
+- Videos.
+- Images.
+- Audio.
+- Fonts.
+- LUTs.
+- Templates.
+- Stickers.
+- Transitions.
+- Effects.
+- Exported files.
+
+Features:
+
+- Import.
+- Search.
+- Filter.
+- Preview.
+- Rename.
+- Delete.
+- Organize.
+- Favorites.
+- Recent assets.
+
+Use local storage for editing resources where appropriate, with optional cloud synchronization.
+
+---
+
+PART 8 — PROJECT AND FILE MANAGEMENT
+
+Create a project management system.
+
+Every project must store:
+
+- Project name.
+- Project type.
+- Resolution.
+- Frame rate where applicable.
+- Timeline information.
+- Layer information.
+- Effects.
+- Keyframes.
+- Asset references.
+- Editing history.
+- Export settings.
+
+Create versioned project files.
+
+Implement autosave and recovery.
+
+Use a structured project format rather than relying on temporary interface state.
+
+Do not lose project information when navigating between screens.
+
+---
+
+PART 9 — EXPORT CENTER
+
+Create a unified export manager.
+
+Support:
+
+- Video export.
+- Image export.
+- Audio export.
+
+Include:
+
+- Format selection.
+- Quality selection.
+- Resolution selection.
+- Compression settings.
+- Destination selection.
+- Export progress.
+- Export cancellation.
+- Export history.
+
+Save completed exports to an appropriate user-accessible Android location.
+
+---
+
+PART 10 — USER ACCOUNTS AND CLOUD
+
+Integrate Firebase where configured.
+
+Include:
+
+- Sign up.
+- Login.
+- Google authentication.
+- User profile.
+- Cloud project backup.
+- Cloud asset storage.
+- Project synchronization.
+- Account settings.
+
+Allow offline editing of locally available projects.
+
+Cloud synchronization must not be required for basic editing.
+
+---
+
+PART 11 — PERFORMANCE AND RELIABILITY
+
+This is a critical requirement.
+
+Optimize for Android devices with different hardware capabilities.
+
+Implement:
+
+- Lazy loading.
+- Memory management.
+- Media thumbnail caching.
+- Proxy media support.
+- Background processing where supported.
+- Efficient timeline rendering.
+- Resource cleanup.
+- Error recovery.
+- Storage management.
+- Project autosave.
+
+Do not load entire high-resolution videos into memory unnecessarily.
+
+Use native Android processing for resource-intensive operations where browser-based processing is insufficient.
+
+Show clear messages when a device cannot support a requested operation.
+
+---
+
+PART 12 — SOFTWARE ARCHITECTURE
+
+Use a modular architecture.
+
+Suggested structure:
+
+src/
+app/
+components/
+navigation/
+dashboard/
+video-studio/
+photo-studio/
+audio-studio/
+ai-studio/
+assets/
+projects/
+export/
+authentication/
+settings/
+services/
+media-engine/
+timeline-engine/
+effects-engine/
+storage/
+hooks/
+types/
+utils/
+
+Separate UI components from media-processing logic.
+
+Use reusable components and strongly typed interfaces.
+
+Create independent services for video, image, audio, AI and export processing.
+
+Use an adapter architecture so processing providers can be replaced without rewriting the entire application.
+
+---
+
+PART 13 — FUNCTIONALITY RULES
+
+These requirements are mandatory:
+
+1. Every visible button must have a real action.
+2. Every editing slider must modify its intended property.
+3. Every timeline operation must update project data.
+4. Undo and redo must restore actual editing states.
+5. Project saving must preserve editing information.
+6. Export must produce a real output file.
+7. Imported media must be usable inside the editor.
+8. All permissions must be requested appropriately.
+9. Handle unsupported file formats gracefully.
+10. Never simulate completed editing operations.
+11. Do not use placeholder media-processing functions while claiming production functionality.
+12. Clearly identify features that require external AI services.
+
+---
+
+PART 14 — DEVELOPMENT EXECUTION PLAN
+
+Do not attempt to generate every complicated feature in one untested implementation.
+
+Build in the following phases.
+
+PHASE 1:
+
+- Application foundation.
+- Responsive design.
+- Navigation.
+- Dashboard.
+- Project management.
+- Local storage.
+
+PHASE 2:
+
+- Media import.
+- Video preview.
+- Video timeline.
+- Basic video editing.
+- Actual video export.
+
+PHASE 3:
+
+- Photo editor.
+- Layer system.
+- Image processing.
+- Photo export.
+
+PHASE 4:
+
+- Audio editor.
+- Waveforms.
+- Audio processing.
+- Recording and export.
+
+PHASE 5:
+
+- AI Studio.
+- Secure AI integration.
+- AI assistant.
+- Generation workflows.
+
+PHASE 6:
+
+- Cloud synchronization.
+- Android native integrations.
+- Performance optimization.
+- Testing.
+- APK packaging.
+
+After each phase:
+
+- Verify the application builds.
+- Test actual functionality.
+- Fix errors.
+- Test project persistence.
+- Check Android responsiveness.
+- Verify media import and export.
+- Document incomplete features.
+
+Never break previously working modules while adding new ones.
+
+---
+
+FINAL DEVELOPMENT INSTRUCTION
+
+Start by creating the complete application foundation and professional dashboard.
+
+Then implement each editing module incrementally.
+
+Prioritize functional editing engines over decorative UI.
+
+The final goal is to create a powerful, stable, professional Android creative suite named:
+
+ULTIMATE CREATIVE STUDIO
+
+It should feel like a unified professional editing environment, with the convenience of mobile editing and the power of desktop creative software.
+
+Build clean, maintainable, production-oriented code. Do not claim production readiness until the relevant functionality has been implemented and tested.

@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated creator profile and studio preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Creator display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Creator email address."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Creator profile avatar URL."
+        },
+        "preferredTheme": {
+          "type": "string",
+          "enum": ["DARK", "LIGHT"],
+          "description": "Studio UI theme preference."
+        },
+        "defaultExportQuality": {
+          "type": "string",
+          "enum": ["MEDIUM", "HIGH", "MAX"],
+          "description": "Default export quality tier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "preferredTheme", "defaultExportQuality", "createdAt", "updatedAt"]
+    },
+    "CloudProject": {
+      "title": "CloudProject",
+      "description": "Synchronized creative studio project backup containing timeline, layer, audio, and export settings.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Project title."
+        },
+        "projectType": {
+          "type": "string",
+          "enum": ["VIDEO", "PHOTO", "AUDIO"],
+          "description": "Primary creative studio type."
+        },
+        "width": {
+          "type": "integer",
+          "description": "Canvas or video width in pixels."
+        },
+        "height": {
+          "type": "integer",
+          "description": "Canvas or video height in pixels."
+        },
+        "fps": {
+          "type": "integer",
+          "description": "Project frame rate for video projects."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "description": "Selected aspect ratio label (e.g. 16:9, 9:16, 1:1)."
+        },
+        "documentJson": {
+          "type": "string",
+          "description": "Versioned JSON snapshot of tracks, clips, layers, effects, and keyframes."
+        },
+        "localUpdatedAtMs": {
+          "type": "integer",
+          "description": "Client modification epoch milliseconds for conflict comparison."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "projectType", "width", "height", "fps", "aspectRatio", "documentJson", "localUpdatedAtMs", "createdAt", "updatedAt"]
+    },
+    "StudioPreset": {
+      "title": "StudioPreset",
+      "description": "Saved color grading LUTs, audio effect chains, or text styling presets.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Preset name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["COLOR_GRADE", "AUDIO_CHAIN", "TEXT_STYLE"],
+          "description": "Preset category."
+        },
+        "configJson": {
+          "type": "string",
+          "description": "Serialized preset parameters."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "category", "configJson", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Creator profile and studio preferences owned strictly by userId."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/CloudProject" },
+      "description": "Creator project backups scoped under their owner userId."
+    },
+    "/users/{userId}/presets/{presetId}": {
+      "schema": { "$ref": "#/entities/StudioPreset" },
+      "description": "Saved creative presets scoped under their owner userId."
+    }
+  }
+}
